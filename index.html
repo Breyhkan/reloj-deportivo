@@ -1,0 +1,226 @@
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+    /* Configuración Tipográfica Nike-Style */
+    .nike-title { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: -0.05em; font-style: italic; }
+    .nike-body { font-family: 'Roboto Condensed', sans-serif; }
+    
+    /* Colores Nike-Style */
+    .bg-nike-black { background-color: #000000; }
+    .text-nike-volt { color: #ccff00; } /* El icónico Amarillo Neón de Nike */
+    .bg-nike-volt { background-color: #ccff00; }
+    
+    /* Estilos del Botón Nike Volt */
+    .btn-nike-volt { 
+        font-family: 'Oswald', sans-serif;
+        text-transform: uppercase;
+        background-color: #ccff00; 
+        color: #000000; 
+        transition: all 0.2s ease-in-out;
+        letter-spacing: 0.05em;
+    }
+    .btn-nike-volt:hover { 
+        background-color: #ffffff;
+        transform: translateY(-2px);
+    }
+
+    /* Estilos del Marketplace Sport */
+    .sport-card { 
+        background-color: #111111; /* Un gris muy oscuro, casi negro */
+        border: 1px solid #222222;
+        transition: all 0.3s ease;
+    }
+    .sport-card:hover {
+        border-color: #ccff00; /* Resplandor Volt en hover */
+        box-shadow: 0 0 15px rgba(204, 255, 0, 0.3);
+    }
+
+    /* Slider Sport */
+    .slider-container { position: relative; width: 100%; height: 250px; overflow: hidden; }
+    .slider-wrapper { display: flex; transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); height: 100%; }
+    .slider-img { min-width: 100%; object-fit: contain; height: 100%; padding: 10px; }
+    
+    /* Navegación Slider Afilada */
+    .nav-btn-sport { 
+        position: absolute; 
+        top: 50%; 
+        transform: translateY(-50%); 
+        background: rgba(255,255,255,0.1); 
+        color: white; 
+        padding: 10px; 
+        cursor: pointer; 
+        border: none;
+        z-index: 10; 
+        font-size: 14px; 
+        transition: all 0.2s;
+    }
+    .nav-btn-sport:hover { background: #ccff00; color: #000000; }
+    .prev { left: 0; }
+    .next { right: 0; }
+</style>
+
+<section class="bg-nike-black text-white py-16 px-4 nike-body overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+
+        <div class="flex flex-col md:flex-row items-center justify-between mb-24 gap-12 border-b border-zinc-800 pb-16">
+            <div class="md:w-1/2 space-y-6 z-10 text-center md:text-left">
+                <div class="flex justify-center md:justify-start items-center gap-2 mb-4">
+                    <i class="fas fa-bolt text-nike-volt text-3xl"></i>
+                    <span class="nike-title text-5xl text-white">SPORTS<span class="text-nike-volt">.</span></span>
+                </div>
+                
+                <h1 class="text-6xl md:text-8xl nike-title leading-none text-white">
+                    VELOCIDAD <br> <span class="text-nike-volt">SIN LÍMITES.</span>
+                </h1>
+                <p class="text-zinc-400 text-lg font-light max-w-md mx-auto md:mx-0">
+                    Domina cada segundo. Rendimiento Quartz de élite encajado en un diseño aerodinámico y ultra-resistente. Just Do It.
+                </p>
+                <div class="pt-6">
+                    <a href="https://wa.me/59177791710?text=Hola!%20Quiero%20información%20de%20la%20colección%20Nike%20Sport" class="inline-flex items-center gap-3 btn-nike-volt px-10 py-5 font-bold text-lg">
+                        <i class="fab fa-whatsapp text-2xl"></i>
+                        COMPRAR AHORA
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 relative flex justify-center">
+                <div class="absolute inset-0 bg-nike-volt/20 blur-[120px] rounded-full"></div>
+                <img src="https://i.ibb.co/Lz0D79S/reloj-deportivo.jpg" alt="Nike Sport Stealth Watch" class="relative z-10 w-full max-w-sm drop-shadow-[0_20px_50px_rgba(204,255,0,0.4)]">
+            </div>
+        </div>
+        
+        <div class="flex justify-between items-center mb-12">
+            <h3 class="text-5xl font-bold nike-title text-white">MARKETPLACE <span class="text-nike-volt">SPORT</span></h3>
+            <span class="text-nike-volt nike-title text-sm tracking-widest hidden md:inline">EDICIÓN LIMITADA</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
+            
+            <div class="sport-card p-5 flex flex-col h-full transition group">
+                <div class="slider-container mb-5 relative">
+                    <button class="nav-btn-sport prev opacity-0 group-hover:opacity-100" onclick="moveSlider(this, -1)"><i class="fas fa-arrow-left"></i></button>
+                    <button class="nav-btn-sport next opacity-0 group-hover:opacity-100" onclick="moveSlider(this, 1)"><i class="fas fa-arrow-right"></i></button>
+                    <div class="slider-wrapper" data-index="0">
+                        <img src="https://i.ibb.co/Lz0D79S/reloj-deportivo.jpg" class="slider-img">
+                        <img src="https://i.ibb.co/3W4T5H9/casio-pink-steel.jpg" class="slider-img">
+                        <img src="https://i.ibb.co/Lz0D79S/reloj-deportivo.jpg" class="slider-img">
+                    </div>
+                </div>
+                <div class="flex-grow space-y-3">
+                    <h4 class="text-2xl font-bold nike-title text-white leading-none">Nike Volt Stealth</h4>
+                    <p class="text-zinc-500 text-sm font-light nike-body leading-tight">
+                        Ligereza máxima. Correa de silicona ventilada y caja de polímero reforzado para entrenamientos intensos.
+                    </p>
+                </div>
+                <p class="text-nike-volt nike-title text-3xl mt-5">299 BS</p>
+                <a href="https://wa.me/59177791710?text=Me%20interesa%20el%20Nike%20Volt%20Stealth" class="block text-center w-full mt-5 btn-nike-volt py-4 font-bold text-sm tracking-widest">COMPRAR</a>
+            </div>
+
+            <div class="sport-card p-5 flex flex-col h-full transition group">
+                <div class="slider-container mb-5 relative">
+                    <button class="nav-btn-sport prev opacity-0 group-hover:opacity-100" onclick="moveSlider(this, -1)"><i class="fas fa-arrow-left"></i></button>
+                    <button class="nav-btn-sport next opacity-0 group-hover:opacity-100" onclick="moveSlider(this, 1)"><i class="fas fa-arrow-right"></i></button>
+                    <div class="slider-wrapper" data-index="0">
+                        <img src="https://i.ibb.co/3W4T5H9/casio-pink-steel.jpg" class="slider-img">
+                        <img src="https://i.ibb.co/Lz0D79S/reloj-deportivo.jpg" class="slider-img">
+                        <img src="https://i.ibb.co/3W4T5H9/casio-pink-steel.jpg" class="slider-img">
+                    </div>
+                </div>
+                <div class="flex-grow space-y-3">
+                    <h4 class="text-2xl font-bold nike-title text-white leading-none">Nike Retro Chrome</h4>
+                    <p class="text-zinc-500 text-sm font-light nike-body leading-tight">
+                        Estilo clásico con dial rosa. Acero inoxidable de grado quirúrgico. Elegancia para después del juego.
+                    </p>
+                </div>
+                <p class="text-nike-volt nike-title text-3xl mt-5">450 BS</p>
+                <a href="https://wa.me/59177791710?text=Me%20interesa%20el%20Nike%20Retro%20Chrome" class="block text-center w-full mt-5 btn-nike-volt py-4 font-bold text-sm tracking-widest">COMPRAR</a>
+            </div>
+
+            <div class="sport-card p-5 flex flex-col h-full transition group">
+                <div class="slider-container mb-5 relative">
+                    <button class="nav-btn-sport prev opacity-0 group-hover:opacity-100" onclick="moveSlider(this, -1)"><i class="fas fa-arrow-left"></i></button>
+                    <button class="nav-btn-sport next opacity-0 group-hover:opacity-100" onclick="moveSlider(this, 1)"><i class="fas fa-arrow-right"></i></button>
+                    <div class="slider-wrapper" data-index="0">
+                        <img src="https://i.ibb.co/Lz0D79S/reloj-deportivo.jpg" class="slider-img">
+                        <img src="https://i.ibb.co/3W4T5H9/casio-pink-steel.jpg" class="slider-img">
+                        <img src="https://i.ibb.co/Lz0D79S/reloj-deportivo.jpg" class="slider-img">
+                    </div>
+                </div>
+                <div class="flex-grow space-y-3">
+                    <h4 class="text-2xl font-bold nike-title text-white leading-none">Nike Titan Pace</h4>
+                    <p class="text-zinc-500 text-sm font-light nike-body leading-tight">
+                        Caja de titanio puro. Cronómetro de precisión milimétrica y resistencia a 100M de profundidad.
+                    </p>
+                </div>
+                <p class="text-nike-volt nike-title text-3xl mt-5">320 BS</p>
+                <a href="https://wa.me/59177791710?text=Me%20interesa%20el%20Nike%20Titan%20Pace" class="block text-center w-full mt-5 btn-nike-volt py-4 font-bold text-sm tracking-widest">COMPRAR</a>
+            </div>
+
+            <div class="sport-card p-5 flex flex-col h-full transition group">
+                <div class="slider-container mb-5 relative">
+                    <button class="nav-btn-sport prev opacity-0 group-hover:opacity-100" onclick="moveSlider(this, -1)"><i class="fas fa-arrow-left"></i></button>
+                    <button class="nav-btn-sport next opacity-0 group-hover:opacity-100" onclick="moveSlider(this, 1)"><i class="fas fa-arrow-right"></i></button>
+                    <div class="slider-wrapper" data-index="0">
+                        <img src="https://i.ibb.co/3W4T5H9/casio-pink-steel.jpg" class="slider-img">
+                        <img src="https://i.ibb.co/Lz0D79S/reloj-deportivo.jpg" class="slider-img">
+                        <img src="https://i.ibb.co/3W4T5H9/casio-pink-steel.jpg" class="slider-img">
+                    </div>
+                </div>
+                <div class="flex-grow space-y-3">
+                    <h4 class="text-2xl font-bold nike-title text-white leading-none">Nike Dark Chrono</h4>
+                    <p class="text-zinc-500 text-sm font-light nike-body leading-tight">
+                        Diseño aerodinámico inspirado en el atletismo de pista. Cristal mineral anti-reflectante.
+                    </p>
+                </div>
+                <p class="text-nike-volt nike-title text-3xl mt-5">380 BS</p>
+                <a href="https://wa.me/59177791710?text=Me%20interesa%20el%20Nike%20Dark%20Chrono" class="block text-center w-full mt-5 btn-nike-volt py-4 font-bold text-sm tracking-widest">COMPRAR</a>
+            </div>
+
+        </div>
+
+        <div class="space-y-12">
+            <div class="text-center">
+                <h3 class="text-5xl font-bold mb-4 nike-title text-white">RENDIMIENTO EN <span class="text-nike-volt">ACCIÓN</span></h3>
+                <p class="text-zinc-400 max-w-lg mx-auto nike-body">Mira cómo nuestros atletas ponen a prueba la tecnología de precisión Quartz.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-5">
+                    <div class="relative pb-[56.25%] h-0 overflow-hidden border-2 border-zinc-800 bg-black group hover:border-nike-volt transition">
+                        <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+                        <div class="absolute inset-0 border-4 border-nike-volt opacity-0 group-hover:opacity-100 transition pointer-events-none"></div>
+                    </div>
+                    <h5 class="font-bold text-xl px-2 nike-title text-white group-hover:text-nike-volt"><i class="fas fa-play mr-2 text-nike-volt"></i> Resistencia Extrema: Prueba de Campo</h5>
+                </div>
+                <div class="space-y-5">
+                    <div class="relative pb-[56.25%] h-0 overflow-hidden border-2 border-zinc-800 bg-black group hover:border-nike-volt transition">
+                        <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+                         <div class="absolute inset-0 border-4 border-nike-volt opacity-0 group-hover:opacity-100 transition pointer-events-none"></div>
+                    </div>
+                    <h5 class="font-bold text-xl px-2 nike-title text-white"><i class="fas fa-play mr-2 text-nike-volt"></i> Unboxing & Tecnología Quartz</h5>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+    function moveSlider(button, direction) {
+        const wrapper = button.parentElement.querySelector('.slider-wrapper');
+        const images = wrapper.querySelectorAll('img');
+        let currentIndex = parseInt(wrapper.getAttribute('data-index'));
+        
+        currentIndex += direction;
+
+        if (currentIndex >= images.length) {
+            currentIndex = 0;
+        } else if (currentIndex < 0) {
+            currentIndex = images.length - 1;
+        }
+
+        wrapper.setAttribute('data-index', currentIndex);
+        wrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+</script>
